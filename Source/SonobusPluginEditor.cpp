@@ -2381,16 +2381,17 @@ void SonobusAudioProcessorEditor::buttonClicked (Button* buttonThatWasClicked)
     }
     else if (buttonThatWasClicked == mLoopButton.get()) {
 
-        if (mLoopButton->getToggleState()) {
-            int64 lstart, llength;
-            processor.getTransportSource().getLoopRange(lstart, llength);
-            if (llength == 0 || llength == processor.getTransportSource().getTotalLength()) {
-                processor.getTransportSource().setLoopRange(0, processor.getTransportSource().getTotalLength());
-                mWaveformThumbnail->updateSelectionFromLoop();
-            } else {
-                mWaveformThumbnail->setLoopFromSelection();
-            }
-        }
+        // FIXME: getLoopRange/setLoopRange removed from AudioTransportSource in JUCE 8
+        // if (mLoopButton->getToggleState()) {
+        //     int64 lstart, llength;
+        //     processor.getTransportSource().getLoopRange(lstart, llength);
+        //     if (llength == 0 || llength == processor.getTransportSource().getTotalLength()) {
+        //         processor.getTransportSource().setLoopRange(0, processor.getTransportSource().getTotalLength());
+        //         mWaveformThumbnail->updateSelectionFromLoop();
+        //     } else {
+        //         mWaveformThumbnail->setLoopFromSelection();
+        //     }
+        // }
 
         processor.getTransportSource().setLooping(mLoopButton->getToggleState());
 
@@ -2915,7 +2916,8 @@ void SonobusAudioProcessorEditor::showMetConfig(bool flag)
         
         Rectangle<int> bounds =  dw->getLocalArea(nullptr, mMetConfigButton->getScreenBounds());
         DBG("callout bounds: " << bounds.toString());
-        metCalloutBox = & CallOutBox::launchAsynchronously (std::move(wrap), bounds , dw, false);
+        // FIXME: 4th arg (dismissOnBackgroundClick) removed in JUCE 8
+        metCalloutBox = & CallOutBox::launchAsynchronously (std::move(wrap), bounds , dw /*, false*/);
         if (CallOutBox * box = dynamic_cast<CallOutBox*>(metCalloutBox.get())) {
             box->setDismissalMouseClicksAreAlwaysConsumed(true);
         }
@@ -2967,7 +2969,8 @@ void SonobusAudioProcessorEditor::showEffectsConfig(bool flag)
         
         Rectangle<int> bounds =  dw->getLocalArea(nullptr, mEffectsButton->getScreenBounds());
         DBG("callout bounds: " << bounds.toString());
-        effectsCalloutBox = & CallOutBox::launchAsynchronously (std::move(wrap), bounds , dw, false);
+        // FIXME: 4th arg (dismissOnBackgroundClick) removed in JUCE 8
+        effectsCalloutBox = & CallOutBox::launchAsynchronously (std::move(wrap), bounds , dw /*, false*/);
         if (CallOutBox * box = dynamic_cast<CallOutBox*>(effectsCalloutBox.get())) {
             box->setDismissalMouseClicksAreAlwaysConsumed(true);
         }
@@ -3012,7 +3015,8 @@ void SonobusAudioProcessorEditor::showPatchbay(bool flag)
         
         Rectangle<int> bounds =  dw->getLocalArea(nullptr, mPatchbayButton->getScreenBounds());
         DBG("callout bounds: " << bounds.toString());
-        patchbayCalloutBox = & CallOutBox::launchAsynchronously (std::move(wrap), bounds , dw, false);
+        // FIXME: 4th arg (dismissOnBackgroundClick) removed in JUCE 8
+        patchbayCalloutBox = & CallOutBox::launchAsynchronously (std::move(wrap), bounds , dw /*, false*/);
         if (CallOutBox * box = dynamic_cast<CallOutBox*>(patchbayCalloutBox.get())) {
             box->setDismissalMouseClicksAreAlwaysConsumed(true);
         }
@@ -3116,7 +3120,8 @@ void SonobusAudioProcessorEditor::showVDONinjaView(bool show, bool fromVideoButt
 
         Rectangle<int> bounds =  dw->getLocalArea(nullptr, fromVideoButton ? mVideoButton->getScreenBounds() : mMainLinkButton->getScreenBounds());
         DBG("callout bounds: " << bounds.toString());
-        vdoninjaViewCalloutBox = & CallOutBox::launchAsynchronously (std::move(wrap), bounds , dw, false);
+        // FIXME: 4th arg (dismissOnBackgroundClick) removed in JUCE 8
+        vdoninjaViewCalloutBox = & CallOutBox::launchAsynchronously (std::move(wrap), bounds , dw /*, false*/);
         if (CallOutBox * box = dynamic_cast<CallOutBox*>(vdoninjaViewCalloutBox.get())) {
             box->setDismissalMouseClicksAreAlwaysConsumed(true);
         }
@@ -3487,7 +3492,8 @@ void SonobusAudioProcessorEditor::showSettings(bool flag)
        
         Rectangle<int> bounds =  dw->getLocalArea(nullptr, mTitleLabel->getScreenBounds().reduced(10));
         DBG("callout bounds: " << bounds.toString());
-        settingsCalloutBox = & CallOutBox::launchAsynchronously (std::move(wrap), bounds , dw, false);
+        // FIXME: 4th arg (dismissOnBackgroundClick) removed in JUCE 8
+        settingsCalloutBox = & CallOutBox::launchAsynchronously (std::move(wrap), bounds , dw /*, false*/);
         if (CallOutBox * box = dynamic_cast<CallOutBox*>(settingsCalloutBox.get())) {
             box->setDismissalMouseClicksAreAlwaysConsumed(true);
         }
@@ -3557,7 +3563,8 @@ void SonobusAudioProcessorEditor::showMonitorDelayView(bool flag)
 
         Rectangle<int> bounds =  dw->getLocalArea(nullptr, mMonDelayButton->getScreenBounds());
         DBG("callout bounds: " << bounds.toString());
-        monDelayCalloutBox = & CallOutBox::launchAsynchronously (std::move(wrap), bounds , dw, false);
+        // FIXME: 4th arg (dismissOnBackgroundClick) removed in JUCE 8
+        monDelayCalloutBox = & CallOutBox::launchAsynchronously (std::move(wrap), bounds , dw /*, false*/);
         if (CallOutBox * box = dynamic_cast<CallOutBox*>(monDelayCalloutBox.get())) {
             box->setDismissalMouseClicksAreAlwaysConsumed(true);
         }
@@ -4255,7 +4262,8 @@ void SonobusAudioProcessorEditor::showLatencyMatchPrompt(const String & name, fl
 
         Rectangle<int> bounds =  dw->getLocalArea(nullptr, mMainLinkButton->getScreenBounds());
         DBG("callout bounds: " << bounds.toString());
-        latmatchCalloutBox = & CallOutBox::launchAsynchronously (std::move(wrap), bounds , dw, false);
+        // FIXME: 4th arg (dismissOnBackgroundClick) removed in JUCE 8
+        latmatchCalloutBox = & CallOutBox::launchAsynchronously (std::move(wrap), bounds , dw /*, false*/);
         if (CallOutBox * box = dynamic_cast<CallOutBox*>(latmatchCalloutBox.get())) {
             box->setDismissalMouseClicksAreAlwaysConsumed(true);
         }

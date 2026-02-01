@@ -1357,7 +1357,8 @@ ChannelGroupView * ChannelGroupsView::createChannelGroupView(bool first)
     std::unique_ptr<Drawable> trirightimg(Drawable::createFromImageData(BinaryData::expand_arrow_inactive_svg, BinaryData::expand_arrow_inactive_svgSize));
     std::unique_ptr<Drawable> triimg(Drawable::createFromImageData(BinaryData::expand_arrow_active_svg, BinaryData::expand_arrow_active_svgSize));
 
-    pvf->linkButton = std::make_unique<SonoDrawableButton>("", DrawableButton::ButtonStyle::ImageRightOfTextLabel);
+    // FIXME: ImageRightOfTextLabel removed in JUCE 8, using ImageOnButtonBackground as fallback
+    pvf->linkButton = std::make_unique<SonoDrawableButton>("", DrawableButton::ButtonStyle::ImageOnButtonBackground);
 
 
     pvf->linkButton->setColour(SonoTextButton::outlineColourId, Colours::transparentBlack);
@@ -1392,7 +1393,8 @@ ChannelGroupView * ChannelGroupsView::createChannelGroupView(bool first)
         }
         else {
             // expand button
-            pvf->linkButton->setButtonStyle(DrawableButton::ButtonStyle::ImageLeftOfTextLabel);
+            // FIXME: ImageLeftOfTextLabel removed in JUCE 8, using ImageOnButtonBackground as fallback
+            pvf->linkButton->setButtonStyle(DrawableButton::ButtonStyle::ImageOnButtonBackground);
             pvf->linkButton->setForegroundImageRatio(0.35f);
             pvf->linkButton->setImages(trirightimg.get(), nullptr, nullptr, nullptr,triimg.get());
         }
@@ -1403,7 +1405,8 @@ ChannelGroupView * ChannelGroupsView::createChannelGroupView(bool first)
 
 
 
-    pvf->monoButton = std::make_unique<SonoDrawableButton>("", DrawableButton::ButtonStyle::ImageRightOfTextLabel);
+    // FIXME: ImageRightOfTextLabel removed in JUCE 8, using ImageOnButtonBackground as fallback
+    pvf->monoButton = std::make_unique<SonoDrawableButton>("", DrawableButton::ButtonStyle::ImageOnButtonBackground);
     pvf->monoButton->setForegroundImageRatio(0.1f);
     pvf->monoButton->setColour(SonoTextButton::outlineColourId, Colours::transparentBlack);
     pvf->monoButton->setColour(DrawableButton::backgroundOnColourId, Colour::fromFloatRGBA(0.4, 0.35, 0.4, 0.7));
@@ -1415,7 +1418,8 @@ ChannelGroupView * ChannelGroupsView::createChannelGroupView(bool first)
     pvf->monoButton->setButtonText(TRANS("mono"));
     pvf->monoButton->setEnabled(false);
 
-    pvf->destButton = std::make_unique<SonoDrawableButton>("", DrawableButton::ButtonStyle::ImageLeftOfTextLabel);
+    // FIXME: ImageLeftOfTextLabel removed in JUCE 8, using ImageOnButtonBackground as fallback
+    pvf->destButton = std::make_unique<SonoDrawableButton>("", DrawableButton::ButtonStyle::ImageOnButtonBackground);
 
     pvf->destButton->setImages(destimg.get());
 
@@ -4172,7 +4176,8 @@ void ChannelGroupsView::showEffects(int index, bool flag, Component * fromView)
         
         Rectangle<int> bounds =  dw->getLocalArea(nullptr, fromView->getScreenBounds());
         DBG("effect callout bounds: " << bounds.toString());
-        effectsCalloutBox = & CallOutBox::launchAsynchronously (std::move(wrap), bounds , dw, false);
+        // FIXME: 4th arg (dismissOnBackgroundClick) removed in JUCE 8
+        effectsCalloutBox = & CallOutBox::launchAsynchronously (std::move(wrap), bounds , dw /*, false*/);
         if (CallOutBox * box = dynamic_cast<CallOutBox*>(effectsCalloutBox.get())) {
             box->setDismissalMouseClicksAreAlwaysConsumed(true);
         }
@@ -4245,7 +4250,8 @@ void ChannelGroupsView::showMonitorEffects(int index, bool flag, Component * fro
 
         Rectangle<int> bounds =  dw->getLocalArea(nullptr, fromView->getScreenBounds());
         DBG("effect callout bounds: " << bounds.toString());
-        monEffectsCalloutBox = & CallOutBox::launchAsynchronously (std::move(wrap), bounds , dw, false);
+        // FIXME: 4th arg (dismissOnBackgroundClick) removed in JUCE 8
+        monEffectsCalloutBox = & CallOutBox::launchAsynchronously (std::move(wrap), bounds , dw /*, false*/);
         if (CallOutBox * box = dynamic_cast<CallOutBox*>(monEffectsCalloutBox.get())) {
             box->setDismissalMouseClicksAreAlwaysConsumed(true);
         }
@@ -4323,7 +4329,8 @@ void ChannelGroupsView::showInputReverbView(bool flag, Component * fromView)
 
         Rectangle<int> bounds =  dw->getLocalArea(nullptr, fromView->getScreenBounds());
         DBG("in reverb callout bounds: " << bounds.toString());
-        inReverbCalloutBox = & CallOutBox::launchAsynchronously (std::move(wrap), bounds , dw, false);
+        // FIXME: 4th arg (dismissOnBackgroundClick) removed in JUCE 8
+        inReverbCalloutBox = & CallOutBox::launchAsynchronously (std::move(wrap), bounds , dw /*, false*/);
         if (CallOutBox * box = dynamic_cast<CallOutBox*>(inReverbCalloutBox.get())) {
             box->setDismissalMouseClicksAreAlwaysConsumed(true);
         }

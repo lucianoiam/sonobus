@@ -190,7 +190,8 @@ void SonoChoiceButton::showPopup()
     Rectangle<int> bounds =  dw->getLocalArea(nullptr, getScreenBounds());
 
 
-    CallOutBox & box = CallOutBox::launchAsynchronously (std::move(chooser), bounds , dw, false);
+    // FIXME: 4th arg (dismissOnBackgroundClick) removed in JUCE 8
+    CallOutBox & box = CallOutBox::launchAsynchronously (std::move(chooser), bounds , dw /*, false*/);
     box.setDismissalMouseClicksAreAlwaysConsumed(true);
     //box.setArrowSize(0);
 

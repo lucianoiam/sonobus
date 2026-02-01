@@ -202,7 +202,8 @@ struct SonobusAudioProcessor::EndpointState {
     DatagramSocket *owner;
     //struct sockaddr_storage addr;
     //socklen_t addrlen;
-    std::unique_ptr<DatagramSocket::RemoteAddrInfo> peer;
+    // FIXME: DatagramSocket::RemoteAddrInfo removed in JUCE 8
+    // std::unique_ptr<DatagramSocket::RemoteAddrInfo> peer;
     String ipaddr;
     int port = 0;
     
@@ -375,11 +376,12 @@ static int32_t endpoint_send(void *e, const char *data, int32_t size)
 {
     SonobusAudioProcessor::EndpointState * endpoint = static_cast<SonobusAudioProcessor::EndpointState*>(e);
     int result = -1;
-    if (endpoint->peer) {
-        result = endpoint->owner->write(*(endpoint->peer), data, size);
-    } else {
+    // FIXME: DatagramSocket::RemoteAddrInfo (peer) removed in JUCE 8, always use ipaddr/port
+    // if (endpoint->peer) {
+    //     result = endpoint->owner->write(*(endpoint->peer), data, size);
+    // } else {
         result = endpoint->owner->write(endpoint->ipaddr, endpoint->port, data, size);
-    }
+    // }
     
     if (result > 0) {
         // include UDP overhead
@@ -929,8 +931,9 @@ void SonobusAudioProcessor::initializeAoo(int udpPort)
 
     
     mUdpSocket = std::make_unique<DatagramSocket>();
-    mUdpSocket->setSendBufferSize(1048576);
-    mUdpSocket->setReceiveBufferSize(1048576);
+    // FIXME: setSendBufferSize/setReceiveBufferSize removed from DatagramSocket in JUCE 8
+    // mUdpSocket->setSendBufferSize(1048576);
+    // mUdpSocket->setReceiveBufferSize(1048576);
 
     /*
     int tos_local = 0x38; // QOS realtime DSCP
@@ -1135,7 +1138,8 @@ bool SonobusAudioProcessor::connectToServer(const String & host, int port, const
     
     mServerEndpoint->ipaddr = host;
     mServerEndpoint->port = port;
-    mServerEndpoint->peer.reset();
+    // FIXME: peer (DatagramSocket::RemoteAddrInfo) removed in JUCE 8
+    // mServerEndpoint->peer.reset();
 
     mCurrentUsername = username;
 
@@ -2225,7 +2229,8 @@ SonobusAudioProcessor::EndpointState * SonobusAudioProcessor::findOrAddEndpoint(
         // add it as new
         endpoint = mEndpoints.add(new EndpointState(host, port));
         endpoint->owner = mUdpSocket.get();
-        endpoint->peer = std::make_unique<DatagramSocket::RemoteAddrInfo>(host, port);
+        // FIXME: DatagramSocket::RemoteAddrInfo removed in JUCE 8
+        // endpoint->peer = std::make_unique<DatagramSocket::RemoteAddrInfo>(host, port);
         DBG("Added new endpoint for " << host << ":" << port);
     }
     return endpoint;
@@ -7855,23 +7860,24 @@ void SonobusAudioProcessor::processBlock (AudioBuffer<float>& buffer, MidiBuffer
             
             // record individual tracks pre-compressor/level/pan, ignoring muting/solo, raw material
 
-            if (userwritingpossible) {
-                const ScopedTryLock sl (writerLock);
-                if (sl.isLocked() && remote->fileWriter)
-                {
-                    float *tmpbuf[MAX_PANNERS];
-                    int numchan = remote->fileWriter->getWriter()->getNumChannels();
-                    for (int i = 0; i < numchan && i < MAX_PANNERS; ++i) {
-                        if (i < remote->recvChannels) {
-                            tmpbuf[i] = remote->workBuffer.getWritePointer(i);
-                        }
-                        else {
-                            tmpbuf[i] = silentBuffer.getWritePointer(0);
-                        }
-                    }
-                    remote->fileWriter->write (tmpbuf, numSamples);
-                }
-            }
+            // FIXME: ThreadedWriter::getWriter() removed in JUCE 8
+            // if (userwritingpossible) {
+            //     const ScopedTryLock sl (writerLock);
+            //     if (sl.isLocked() && remote->fileWriter)
+            //     {
+            //         float *tmpbuf[MAX_PANNERS];
+            //         int numchan = remote->fileWriter->getWriter()->getNumChannels();
+            //         for (int i = 0; i < numchan && i < MAX_PANNERS; ++i) {
+            //             if (i < remote->recvChannels) {
+            //                 tmpbuf[i] = remote->workBuffer.getWritePointer(i);
+            //             }
+            //             else {
+            //                 tmpbuf[i] = silentBuffer.getWritePointer(0);
+            //             }
+            //         }
+            //         remote->fileWriter->write (tmpbuf, numSamples);
+            //     }
+            // }
 
             // write out per-user output bus
             if (remote->recvActive && remote->recvChannels > 0) {

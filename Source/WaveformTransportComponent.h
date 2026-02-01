@@ -164,19 +164,20 @@ public:
     }
     
     void updateSelectionFromLoop() {
-        int64 lstart,llen, tot;
-        tot = transportSource.getTotalLength();
-        double totsec = transportSource.getLengthInSeconds();
-        transportSource.getLoopRange(lstart, llen);
-        
-        if (totsec > 0) {
-            double startpos =  totsec * (lstart / (double) tot);
-            double endpos = startpos +  totsec * (llen / (double)tot);
-            
-            selRangeStart = startpos;
-            selRangeEnd = endpos;
-        }
-        
+        // FIXME: getLoopRange removed from AudioTransportSource in JUCE 8
+        // int64 lstart,llen, tot;
+        // tot = transportSource.getTotalLength();
+        // double totsec = transportSource.getLengthInSeconds();
+        // transportSource.getLoopRange(lstart, llen);
+
+        // if (totsec > 0) {
+        //     double startpos =  totsec * (lstart / (double) tot);
+        //     double endpos = startpos +  totsec * (llen / (double)tot);
+
+        //     selRangeStart = startpos;
+        //     selRangeEnd = endpos;
+        // }
+
         updateLoopPosition();
     }
     
@@ -444,18 +445,19 @@ public:
 
     void setLoopFromTimeRange(double startpos, double endpos)
     {
-        double totsecs = transportSource.getLengthInSeconds();
-        int64 totsamps = transportSource.getTotalLength();
+        // FIXME: setLoopRange removed from AudioTransportSource in JUCE 8
+        // double totsecs = transportSource.getLengthInSeconds();
+        // int64 totsamps = transportSource.getTotalLength();
 
-        int64 lstart = (int64) (totsamps * startpos / totsecs);
-        int64 llength = (int64) (totsamps * (endpos - startpos) / totsecs);
-        llength = jlimit( jmin((int64)2048, totsamps), totsamps, llength);
-        
-        if (lstart + llength > totsamps) {
-            lstart = totsamps - llength;
-        }
-        
-        transportSource.setLoopRange(lstart, llength);
+        // int64 lstart = (int64) (totsamps * startpos / totsecs);
+        // int64 llength = (int64) (totsamps * (endpos - startpos) / totsecs);
+        // llength = jlimit( jmin((int64)2048, totsamps), totsamps, llength);
+
+        // if (lstart + llength > totsamps) {
+        //     lstart = totsamps - llength;
+        // }
+
+        // transportSource.setLoopRange(lstart, llength);
     }
     
     void mouseUp (const MouseEvent& ev) override

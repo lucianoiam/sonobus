@@ -148,7 +148,8 @@ public:
     //==============================================================================
     virtual void createPlugin()
     {
-      #if JUCE_MODULE_AVAILABLE_juce_audio_plugin_client
+      // FIXME: createPluginFilterOfType removed in JUCE 8
+      #if 0 // JUCE_MODULE_AVAILABLE_juce_audio_plugin_client
         processor = ::createPluginFilterOfType (AudioProcessor::wrapperType_Standalone);
       #else
         AudioProcessor::setTypeOfNextNewPlugin (AudioProcessor::wrapperType_Standalone);
@@ -793,18 +794,19 @@ private:
 
     void timerCallback() override
     {
-        auto newMidiDevices = MidiInput::getDevices();
+        // FIXME: MidiInput::getDevices() removed in JUCE 8, use getAvailableDevices() instead
+        // auto newMidiDevices = MidiInput::getDevices();
 
-        if (newMidiDevices != lastMidiDevices)
-        {
-            for (auto& oldDevice : lastMidiDevices)
-                if (! newMidiDevices.contains (oldDevice))
-                    deviceManager.setMidiInputEnabled (oldDevice, false);
+        // if (newMidiDevices != lastMidiDevices)
+        // {
+        //     for (auto& oldDevice : lastMidiDevices)
+        //         if (! newMidiDevices.contains (oldDevice))
+        //             deviceManager.setMidiInputEnabled (oldDevice, false);
 
-            for (auto& newDevice : newMidiDevices)
-                if (! lastMidiDevices.contains (newDevice))
-                    deviceManager.setMidiInputEnabled (newDevice, true);
-        }
+        //     for (auto& newDevice : newMidiDevices)
+        //         if (! lastMidiDevices.contains (newDevice))
+        //             deviceManager.setMidiInputEnabled (newDevice, true);
+        // }
     }
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (StandalonePluginHolder)

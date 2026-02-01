@@ -350,33 +350,34 @@ Rectangle<int> SonoLookAndFeel::getTabButtonExtraComponentBounds (const TabBarBu
             default:                             jassertfalse; break;
         }
     }
-    else if (button.getExtraComponentPlacement() == TabBarButton::aboveText)
-    {
-        switch (orientation)
-        {
-            case TabbedButtonBar::TabsAtBottom:
-            case TabbedButtonBar::TabsAtTop:     extraComp = textArea.removeFromTop  (comp.getHeight()); break;
-            case TabbedButtonBar::TabsAtLeft:    extraComp = textArea.removeFromTop    (comp.getHeight()); break;
-            case TabbedButtonBar::TabsAtRight:   extraComp = textArea.removeFromTop (comp.getHeight()); break;
-            default:                             jassertfalse; break;
-        }
+    // FIXME: TabBarButton::aboveText and belowText removed in JUCE 8, only beforeText/afterText remain
+    // else if (button.getExtraComponentPlacement() == TabBarButton::aboveText)
+    // {
+    //     switch (orientation)
+    //     {
+    //         case TabbedButtonBar::TabsAtBottom:
+    //         case TabbedButtonBar::TabsAtTop:     extraComp = textArea.removeFromTop  (comp.getHeight()); break;
+    //         case TabbedButtonBar::TabsAtLeft:    extraComp = textArea.removeFromTop    (comp.getHeight()); break;
+    //         case TabbedButtonBar::TabsAtRight:   extraComp = textArea.removeFromTop (comp.getHeight()); break;
+    //         default:                             jassertfalse; break;
+    //     }
 
-        // DBG("Extra comp bounds: " << extraComp.toString())
-        extraComp.translate(0, 3);
-        //DBG("After Extra comp bounds: " << extraComp.toString())
+    //     // DBG("Extra comp bounds: " << extraComp.toString())
+    //     extraComp.translate(0, 3);
+    //     //DBG("After Extra comp bounds: " << extraComp.toString())
 
-    }
-    else if (button.getExtraComponentPlacement() == TabBarButton::belowText)
-    {
-        switch (orientation)
-        {
-            case TabbedButtonBar::TabsAtBottom:
-            case TabbedButtonBar::TabsAtTop:     extraComp = textArea.removeFromBottom  (comp.getHeight()); break;
-            case TabbedButtonBar::TabsAtLeft:    extraComp = textArea.removeFromBottom    (comp.getHeight()); break;
-            case TabbedButtonBar::TabsAtRight:   extraComp = textArea.removeFromBottom (comp.getHeight()); break;
-            default:                             jassertfalse; break;
-        }
-    }
+    // }
+    // else if (button.getExtraComponentPlacement() == TabBarButton::belowText)
+    // {
+    //     switch (orientation)
+    //     {
+    //         case TabbedButtonBar::TabsAtBottom:
+    //         case TabbedButtonBar::TabsAtTop:     extraComp = textArea.removeFromBottom  (comp.getHeight()); break;
+    //         case TabbedButtonBar::TabsAtLeft:    extraComp = textArea.removeFromBottom    (comp.getHeight()); break;
+    //         case TabbedButtonBar::TabsAtRight:   extraComp = textArea.removeFromBottom (comp.getHeight()); break;
+    //         default:                             jassertfalse; break;
+    //     }
+    // }
     
     return extraComp;
 }
@@ -1335,12 +1336,14 @@ void SonoLookAndFeel::drawDrawableButton (Graphics& g, DrawableButton& button,
         imageratio = sonobutt->getForegroundImageRatio();
     }
 
-    if (button.getStyle() == DrawableButton::ImageAboveTextLabel || button.getStyle() == DrawableButton::ImageBelowTextLabel) {
+    // FIXME: ImageBelowTextLabel, ImageLeftOfTextLabel, ImageRightOfTextLabel removed in JUCE 8
+    if (button.getStyle() == DrawableButton::ImageAboveTextLabel /* || button.getStyle() == DrawableButton::ImageBelowTextLabel */) {
         textH = jmin (14, button.proportionOfHeight (0.2f));
-    } else if (button.getStyle() == DrawableButton::ImageLeftOfTextLabel || button.getStyle() == DrawableButton::ImageRightOfTextLabel) {
-        textH = jmin (14, button.proportionOfHeight (0.8f));
-        textW = jmax (20, button.proportionOfWidth (1.0f - imageratio));
     }
+    // else if (button.getStyle() == DrawableButton::ImageLeftOfTextLabel || button.getStyle() == DrawableButton::ImageRightOfTextLabel) {
+    //     textH = jmin (14, button.proportionOfHeight (0.8f));
+    //     textW = jmax (20, button.proportionOfWidth (1.0f - imageratio));
+    // }
 
 
     if (textH > 0)
@@ -1358,24 +1361,25 @@ void SonoLookAndFeel::drawDrawableButton (Graphics& g, DrawableButton& button,
                               button.getWidth() - 4, textH,
                               Justification::centred, 1);
         }
-        else if (button.getStyle() == DrawableButton::ImageBelowTextLabel) {
-            g.drawFittedText (button.getButtonText(),
-                              2, 1,
-                              button.getWidth() - 4, textH,
-                              Justification::centred, 1);
-        }
-        else if (button.getStyle() == DrawableButton::ImageRightOfTextLabel) {
-            g.drawFittedText (button.getButtonText(),
-                              2, 1,
-                              textW , button.getHeight() - 2,
-                              Justification::centred, 2, 0.6f);
-        }
-        else if (button.getStyle() == DrawableButton::ImageLeftOfTextLabel) {
-            g.drawFittedText (button.getButtonText(),
-                              button.getWidth() - textW - 4 , 1,
-                              textW , button.getHeight() - 2,
-                              Justification::centred, 2, 0.6f);
-        }
+        // FIXME: ImageBelowTextLabel, ImageRightOfTextLabel, ImageLeftOfTextLabel removed in JUCE 8
+        // else if (button.getStyle() == DrawableButton::ImageBelowTextLabel) {
+        //     g.drawFittedText (button.getButtonText(),
+        //                       2, 1,
+        //                       button.getWidth() - 4, textH,
+        //                       Justification::centred, 1);
+        // }
+        // else if (button.getStyle() == DrawableButton::ImageRightOfTextLabel) {
+        //     g.drawFittedText (button.getButtonText(),
+        //                       2, 1,
+        //                       textW , button.getHeight() - 2,
+        //                       Justification::centred, 2, 0.6f);
+        // }
+        // else if (button.getStyle() == DrawableButton::ImageLeftOfTextLabel) {
+        //     g.drawFittedText (button.getButtonText(),
+        //                       button.getWidth() - textW - 4 , 1,
+        //                       textW , button.getHeight() - 2,
+        //                       Justification::centred, 2, 0.6f);
+        // }
     }
 }
 

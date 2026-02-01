@@ -695,7 +695,8 @@ public:
 
     }
     
-    void urlOpened(const URL & url) override {
+    // FIXME: urlOpened no longer virtual in JUCE 8 JUCEApplication
+    void urlOpened(const URL & url) {
         DBG("Url opened: " << url.toString(true));
         
         if (mainWindow.get() != nullptr) {

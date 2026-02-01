@@ -4,9 +4,8 @@
 ; git-subrepo command. See https://github.com/git-commands/git-subrepo#readme
 ;
 [subrepo]
-	remote = https://github.com/essej/JUCE.git
-	branch = sono7good
-	commit = 925e37b00500afe60ad64cacdbcbc8c85f1f2ec5
+	remote = https://github.com/juce-framework/JUCE.git
+	branch = 8.0.12
+	commit = 29396c22c93392d6738e021b83196283d6e4d850
 	method = merge
 	cmdver = 0.4.5
-	parent = 5ebf788e14e46a9987266eae81878e9094452cd3

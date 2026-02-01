@@ -31,7 +31,8 @@ CallOutBox& GenericItemChooser::launchPopupChooser(const Array<GenericItemChoose
     }
     
     
-    CallOutBox & box = CallOutBox::launchAsynchronously (std::move(chooser), targetBounds, targetComponent, false);
+    // FIXME: 4th arg (dismissOnBackgroundClick) removed in JUCE 8
+    CallOutBox & box = CallOutBox::launchAsynchronously (std::move(chooser), targetBounds, targetComponent /*, false*/);
     box.setDismissalMouseClicksAreAlwaysConsumed(true);
     // box.setArrowSize(0);
     box.grabKeyboardFocus();
@@ -99,7 +100,8 @@ GenericItemChooser::GenericItemChooser(const Array<GenericItemChooserItem> & ite
     table.getViewport()->setScrollBarsShown(true, false);
     table.getViewport()->setScrollOnDragMode(Viewport::ScrollOnDragMode::nonHover);
     table.setRowSelectedOnMouseDown(true);
-    table.setRowClickedOnMouseDown(false);
+    // FIXME: setRowClickedOnMouseDown renamed to setRowSelectedOnMouseDown in JUCE 8
+    table.setRowSelectedOnMouseDown(false);
     table.setMultipleSelectionEnabled (false);
     table.setRowHeight(rowHeight);
    

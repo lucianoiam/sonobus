@@ -872,8 +872,9 @@ void SoundboardView::clickedEditSoundSample(Component& button, SoundSample& samp
 
     content.release();
 
+    // FIXME: 4th arg (dismissOnBackgroundClick) removed in JUCE 8
     mSampleEditCalloutBox = & CallOutBox::launchAsynchronously(std::move(wrap),
-                                                            bounds, dw, false);
+                                                            bounds, dw /*, false*/);
     mSampleEditCalloutBox->addComponentListener(this);
 }
 

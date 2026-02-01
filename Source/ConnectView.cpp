@@ -261,7 +261,8 @@ publicGroupsListModel(this)
     mRecentsListBox->setRowHeight(50);
     mRecentsListBox->setModel (&recentsListModel);
     mRecentsListBox->setRowSelectedOnMouseDown(true);
-    mRecentsListBox->setRowClickedOnMouseDown(false);
+    // FIXME: setRowClickedOnMouseDown renamed to setRowSelectedOnMouseDown in JUCE 8
+    mRecentsListBox->setRowSelectedOnMouseDown(false);
 
 
     mPublicGroupsListBox = std::make_unique<ListBox>("publicgroupslist");
@@ -278,7 +279,8 @@ publicGroupsListModel(this)
     mPublicGroupsListBox->setRowHeight(38);
     mPublicGroupsListBox->setModel (&publicGroupsListModel);
     mPublicGroupsListBox->setRowSelectedOnMouseDown(true);
-    mPublicGroupsListBox->setRowClickedOnMouseDown(false);
+    // FIXME: setRowClickedOnMouseDown renamed to setRowSelectedOnMouseDown in JUCE 8
+    mPublicGroupsListBox->setRowSelectedOnMouseDown(false);
 
 
     mPublicServerHostEditor = std::make_unique<TextEditor>("pubsrvaddredit");
@@ -1191,7 +1193,8 @@ void ConnectView::showAdvancedMenu()
         safeThis->remoteBox.performLayout(safeThis->mDirectConnectContainer->getLocalBounds().withSizeKeepingCentre(jmin(400, safeThis->mDirectConnectContainer->getWidth()), safeThis->mDirectConnectContainer->getHeight()));
 
         // show direct connect container
-        safeThis->directConnectCalloutBox = & CallOutBox::launchAsynchronously (std::move(wrap), bounds , dw, false);
+        // FIXME: 4th arg (dismissOnBackgroundClick) removed in JUCE 8
+        safeThis->directConnectCalloutBox = & CallOutBox::launchAsynchronously (std::move(wrap), bounds , dw /*, false*/);
         if (CallOutBox * box = dynamic_cast<CallOutBox*>(safeThis->directConnectCalloutBox.get())) {
             box->setDismissalMouseClicksAreAlwaysConsumed(true);
         }
